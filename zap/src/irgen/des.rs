@@ -547,14 +547,7 @@ impl Des<'_> {
 				),
 			),
 
-			Ty::Vector2 => self.push_assign(
-				into,
-				Expr::Call(
-					Box::new(Var::from("Vector3").nindex("new")),
-					None,
-					vec![self.readf32(), self.readf32(), "0".into()],
-				),
-			),
+			Ty::Vector2 => self.push_assign(into, self.readvector2()),
 			Ty::Vector3 => self.push_assign(into, self.readvector3()),
 			Ty::Vector(x_ty, y_ty, z_ty) => {
 				let x_numty = match **x_ty {

@@ -750,13 +750,10 @@ impl Ser<'_> {
 			Ty::DateTime => self.push_writef64(from.clone().nindex("UnixTimestamp").into()),
 
 			Ty::Vector2 => {
-				self.push_writef32(from.clone().nindex("X").into());
-				self.push_writef32(from.clone().nindex("Y").into());
+				self.push_write_call("writevectorf32x2", 8.0.into(), vec![from.into()]);
 			}
 			Ty::Vector3 => {
-				self.push_writef32(from.clone().nindex("X").into());
-				self.push_writef32(from.clone().nindex("Y").into());
-				self.push_writef32(from.clone().nindex("Z").into());
+				self.push_write_call("writevectorf32x3", 12.0.into(), vec![from.into()]);
 			}
 			Ty::Vector(x_ty, y_ty, z_ty) => {
 				match **x_ty {

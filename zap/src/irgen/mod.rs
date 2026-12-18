@@ -97,12 +97,18 @@ pub trait Gen {
 		])
 	}
 
+	fn readvector2(&self) -> Expr {
+		Var::from("buffer").nindex("readvectorf32x2").call(vec![
+			"incoming_buff".into(),
+			Var::from("read").call(vec![8.0.into()])
+		])
+	}
+
 	fn readvector3(&self) -> Expr {
-		Expr::Vector3(
-			Box::new(self.readf32()),
-			Box::new(self.readf32()),
-			Box::new(self.readf32()),
-		)
+		Var::from("buffer").nindex("readvectorf32x3").call(vec![
+			"incoming_buff".into(),
+			Var::from("read").call(vec![12.0.into()])
+		])
 	}
 
 	fn readvector(&self, x_numty: NumTy, y_numty: NumTy, z_numty: Option<NumTy>) -> Expr {
